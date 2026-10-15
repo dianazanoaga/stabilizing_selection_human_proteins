@@ -257,7 +257,7 @@ ldpred2_prot_no_cis_to_use_nopval <- ldpred2_prot_no_cis[
     ldpred2_prot_no_cis$pval_p < 0.05, ]
 ldpred2_prot_no_cis_to_use_nopval <- ldpred2_prot_no_cis_to_use_nopval[, c(1, 2, 8)]
 
-res_all_to_use_nopval <- res_all[res_all$pval_burden <= 1, ]
+res_all_to_use_nopval <- res_all[res_all$pval_burden < 1, ]
 res_all_to_use_nopval <- res_all_to_use_nopval[, c(2, 3)]
 
 prot_lev_nchild_to_use <- merge(prot_lev_nchild, ldpred2_prot_no_cis, by = "Pheno")
