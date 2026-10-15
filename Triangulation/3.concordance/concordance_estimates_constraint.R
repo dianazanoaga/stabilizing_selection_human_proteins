@@ -543,7 +543,7 @@ p_all <- ggplot(
   labs(
     x = NULL,
     y = NULL,
-    title = "Concordance between inferred selection estimates and indipendent metrics",
+    title = "Concordance between inferred selection estimates and independent metrics",
     subtitle = "Lower triangle: estimates nominal p < 0.05 filters; upper triangle: estimates FDR-adjusted p < 0.05 filters.\nBlack boxes indicate correlation p < 0.05."
   ) +
   
