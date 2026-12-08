@@ -44,12 +44,6 @@ R (≥ 4.2) with:
 - **Data handling:** `data.table`, `dplyr`, `tidyr`, `tibble`, `readr`, `readxl`, `writexl`, `arrow`
 - **Plotting:** `ggplot2`, `patchwork`, `gridExtra`, `ggrepel`, `UpSetR`, `scales`
 
-## Citation
-
-If you use this code, please cite:
-
-> Zanoaga M-D, Cavinato T, Latrille T, Liska O, Schoeler T, Papp B, Kutalik Z. *Triangulating genetic and phenotypic signatures of selection across the human plasma proteome.* 
-
 ## Contact
 
 Mihaela-Diana Zanoaga, Department of Computational Biology, University of Lausanne.
