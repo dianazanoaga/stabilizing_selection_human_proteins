@@ -1,4 +1,4 @@
-# Triangulating genetic and phenotypic signatures of selection across the human plasma proteome
+# Genetic and phenotypic signatures of selection across the human plasma proteome
 
 Code - manuscript by **Mihaela-Diana Zanoaga, Théo Cavinato, Thibault Latrille, Orsolya Liska, Tabea Schoeler, Balázs Papp and Zoltán Kutalik** (University of Lausanne, SIB, Unisanté, Biological Research Centre Szeged).
 
