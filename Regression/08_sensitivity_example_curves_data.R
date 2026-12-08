@@ -93,15 +93,15 @@ for (px in names(proxies)) {
     fits_out[[length(fits_out) + 1]] <- rbind(pr(m_lin, "linear"), pr(m_quad, "quadratic"), pr(m_spl, "spline"))
 
     cf <- coef(m_quad); V <- vcov(m_quad)
-    a1 <- cf["P"]; a2 <- cf["I(P^2)"]
-    opt  <- -a1 / (2 * a2)
-    grad <- c(-1 / (2 * a2), a1 / (2 * a2^2))
+    b_lin <- cf["P"]; c_quad <- cf["I(P^2)"]
+    opt  <- -b_lin / (2 * c_quad)
+    grad <- c(-1 / (2 * c_quad), b_lin / (2 * c_quad^2))
     opt_se <- sqrt(as.numeric(t(grad) %*% V[c("P", "I(P^2)"), c("P", "I(P^2)")] %*% grad))
     cq <- summary(m_quad)$coefficients
 
     stats_out[[length(stats_out) + 1]] <- data.table(
       proxy = px, protein = g, n = nrow(d),
-      a1 = a1, a2 = a2, se_a2 = cq["I(P^2)", 2], p_a2 = cq["I(P^2)", 4],
+      b = b_lin, c = c_quad, se_c = cq["I(P^2)", 2], p_c = cq["I(P^2)", 4],
       optimum = opt, optimum_ci_low = opt - 1.96 * opt_se, optimum_ci_high = opt + 1.96 * opt_se,
       p_quad_vs_lin   = anova(m_lin, m_quad)$`Pr(>F)`[2],    # does curvature improve the fit?
       p_spline_vs_quad = anova(m_quad, m_spl)$`Pr(>F)`[2]    # does a flexible fit improve on the quadratic?

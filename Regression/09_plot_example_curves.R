@@ -8,18 +8,19 @@ fig_dir <- "~/selection_proteins/scripts_figure_may_26/figure_may_26"
 bins  <- fread(file.path(in_dir, "example_curves_bins.tsv"))
 fits  <- fread(file.path(in_dir, "example_curves_fits.tsv"))
 stats <- fread(file.path(in_dir, "example_curves_stats.tsv"))
+setnames(stats, c("a1", "a2", "se_a2", "p_a2"), c("b", "c", "se_c", "p_c"), skip_absent = TRUE)   # older output used a1/a2
 
 proxy_order <- c("Health score", "Parental longevity", "Number of children (+EA)")
 row_title   <- c("Health score" = "Health score",
                  "Parental longevity" = "Parental longevity",
                  "Number of children (+EA)" = "Number of children")
 
-fmt_p <- function(p) ifelse(p < 1e-300, "< 1e-300", formatC(p, digits = 2, format = "g"))
-stats[, label := sprintf("%s\na2 = %.3f, p = %s", protein, a2, fmt_p(p_a2))]
+fmt_p <- function(p) ifelse(p < 1e-300, "p < 1e-300", paste("p =", formatC(p, digits = 2, format = "g")))
+stats[, label := sprintf("%s\nc = %.3f, %s", protein, c, fmt_p(p_c))]
 
 # optimum shown only for significantly concave curves with the optimum in range
 rng <- fits[, .(xmin = min(P), xmax = max(P)), by = .(proxy, protein)]
-opt <- merge(stats, rng, by = c("proxy", "protein"))[a2 < 0 & p_a2 < 0.05 & optimum > xmin & optimum < xmax]
+opt <- merge(stats, rng, by = c("proxy", "protein"))[c < 0 & p_c < 0.05 & optimum > xmin & optimum < xmax]
 opt[, `:=`(optimum_ci_low = pmax(optimum_ci_low, xmin), optimum_ci_high = pmin(optimum_ci_high, xmax))]
 
 plot_row <- function(px) {
@@ -60,7 +61,7 @@ ggsave(file.path(fig_dir, "supp_fig_example_curves.pdf"), p, width = 16, height 
        device = grDevices::quartz, type = "pdf")
 
 # table for the supplement
-tab <- stats[, .(proxy, protein, n, a2 = signif(a2, 3), p_a2 = signif(p_a2, 3),
+tab <- stats[, .(proxy, protein, n, c = signif(c, 3), p_c = signif(p_c, 3),
                  optimum = round(optimum, 2),
                  optimum_95CI = sprintf("%.2f to %.2f", optimum_ci_low, optimum_ci_high),
                  p_quad_vs_lin = signif(p_quad_vs_lin, 3),
